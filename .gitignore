@@ -15,3 +15,4 @@ cabal.sandbox.config
 .ghc.environment.*
 cabal.project.local
 dump-core
+.direnv
