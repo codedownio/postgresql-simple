@@ -275,8 +275,8 @@ connectPostgreSQL connstr = do
           _ <- execute_ wconn settings
           return wconn
       _ -> do
-          msg <- maybe "connectPostgreSQL error" id <$> PQ.errorMessage conn
-          throwIO $ fatalError msg
+          msg <- fromMaybe "" <$> PQ.errorMessage conn
+          throwIO $ fatalError ("connectPostgreSQL: unexpected connection status " <> B8.pack (show stat) <> " (errorMessage = " <> msg <> ")")
 
 connectdb :: ByteString -> IO PQ.Connection
 #if defined(mingw32_HOST_OS)
